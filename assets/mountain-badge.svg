@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 620" role="img" aria-labelledby="title desc">
+  <title id="title">Basketball badge illustration</title>
+  <desc id="desc">Circular badge with a basketball, hoop, and court details.</desc>
+  <rect width="620" height="620" rx="48" fill="#f4efe5"/>
+  <circle cx="310" cy="310" r="248" fill="#14324a"/>
+  <circle cx="310" cy="310" r="146" fill="#d9762c"/>
+  <path d="M164 310 H456" stroke="#7d3a18" stroke-width="10"/>
+  <path d="M310 164 V456" stroke="#7d3a18" stroke-width="10"/>
+  <path d="M221 194 C274 240, 274 380, 221 426" fill="none" stroke="#7d3a18" stroke-width="10"/>
+  <path d="M399 194 C346 240, 346 380, 399 426" fill="none" stroke="#7d3a18" stroke-width="10"/>
+  <rect x="234" y="108" width="152" height="96" rx="10" fill="#eef4f7" stroke="#9cb2bf" stroke-width="8"/>
+  <rect x="278" y="196" width="64" height="10" fill="#eef4f7"/>
+  <path d="M310 204 C292 234, 292 266, 310 294 C328 266, 328 234, 310 204 Z" fill="none" stroke="#eef4f7" stroke-width="6"/>
+  <path d="M169 500 C246 466, 372 466, 449 500" fill="none" stroke="#f4d8bf" stroke-width="14" stroke-linecap="round"/>
+</svg>

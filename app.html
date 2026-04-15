@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Basketball Decision Challenge</title>
+  <style>
+    :root {
+      --court: #5a3318;
+      --cream: #f7f1e5;
+      --navy: #14324a;
+      --orange: #d9762c;
+      --steel: #5f788a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: linear-gradient(160deg, #f5eee1 0%, #dfe8ef 100%);
+      color: var(--navy);
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1rem;
+    }
+
+    .game-card {
+      width: min(760px, 100%);
+      background: rgba(251, 248, 241, 0.94);
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: 0 22px 50px rgba(20, 50, 74, 0.18);
+      border: 1px solid rgba(20, 50, 74, 0.1);
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+    }
+
+    .subhead {
+      font-size: 1.05rem;
+      max-width: 60ch;
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1.5rem 0;
+      padding: 1rem;
+      background: #fff;
+      border-radius: 16px;
+    }
+
+    .status-pill {
+      flex: 1 1 150px;
+    }
+
+    .status-pill span {
+      display: block;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #5d6f7e;
+      margin-bottom: 0.25rem;
+    }
+
+    .scenario-box {
+      background: var(--navy);
+      color: var(--cream);
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .button-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.85rem;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      font: inherit;
+      font-weight: 700;
+      background: var(--steel);
+      color: white;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    button:hover,
+    button:focus-visible {
+      background: #4f6474;
+      transform: translateY(-1px);
+    }
+
+    .accent {
+      background: var(--orange);
+      color: #1e1d19;
+    }
+
+    .result-box {
+      margin-top: 1.5rem;
+      padding: 1rem 1.15rem;
+      background: #fff;
+      border-left: 6px solid var(--orange);
+      border-radius: 14px;
+      min-height: 84px;
+    }
+
+    .links {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .links a {
+      color: var(--navy);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <main class="game-card">
+      <p class="subhead">Small Web App</p>
+      <h1>Basketball Decision Challenge</h1>
+      <p class="subhead">Choose the smartest basketball decision in each game situation. The goal is to finish five rounds with the strongest possible score. This app stays on a single page with HTML, CSS, and JavaScript together.</p>
+
+      <div class="status-bar">
+        <div class="status-pill">
+          <span>Round</span>
+          <strong id="roundLabel">1 / 5</strong>
+        </div>
+        <div class="status-pill">
+          <span>Score</span>
+          <strong id="scoreLabel">0</strong>
+        </div>
+        <div class="status-pill">
+          <span>Best Plays</span>
+          <strong id="bestLabel">Not yet</strong>
+        </div>
+      </div>
+
+      <section class="scenario-box">
+        <h2 id="scenarioTitle">Loading challenge...</h2>
+        <p id="scenarioText">Preparing game situation.</p>
+      </section>
+
+      <section class="button-grid" id="choiceGrid" aria-label="Basketball choices"></section>
+
+      <div class="result-box" id="resultBox">Choose the play you would make to start the challenge.</div>
+
+      <div class="links">
+        <a href="scratch.html">Back to Scratch Page</a>
+        <a href="index.html">Professional Home</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const rounds = [
+      {
+        title: "Tie game, 24 seconds left",
+        text: "Your team has the ball and the defense is switching every screen.",
+        choices: [
+          { label: "Call for a high screen and attack downhill", points: 3, note: "Strong choice. That creates pressure at the rim and forces help defense to react." },
+          { label: "Take a contested step-back immediately", points: 1, note: "That is a low-efficiency shot when there is still time to create a better look." },
+          { label: "Hold the ball until 3 seconds remain", points: 2, note: "This limits defensive recovery, but it also reduces your margin for a second action." }
+        ],
+        best: "Call for a high screen and attack downhill"
+      },
+      {
+        title: "Fast break with a teammate on the wing",
+        text: "A defender is backpedaling in the middle of the lane.",
+        choices: [
+          { label: "Force a difficult layup through the defender", points: 1, note: "That is aggressive, but it ignores the better passing option." },
+          { label: "Hit the wing for an easier finish or kick-out", points: 3, note: "Exactly right. Making the defender choose usually leads to the best outcome." },
+          { label: "Pull the ball out and reset the offense", points: 2, note: "Safe, but it gives away a strong transition chance." }
+        ],
+        best: "Hit the wing for an easier finish or kick-out"
+      },
+      {
+        title: "Your defender keeps going under ball screens",
+        text: "You have made one jumper already and the lane is crowded.",
+        choices: [
+          { label: "Take the open pull-up jumper", points: 3, note: "Good read. If the defender keeps going under, the jumper is the natural counter." },
+          { label: "Drive into traffic anyway", points: 1, note: "That ignores both the defensive coverage and the crowded paint." },
+          { label: "Pass immediately without threatening to score", points: 2, note: "Ball movement is useful, but you should punish the coverage first." }
+        ],
+        best: "Take the open pull-up jumper"
+      },
+      {
+        title: "Defensive possession with 8 seconds on the shot clock",
+        text: "The other team’s best player is isolating on the wing.",
+        choices: [
+          { label: "Stay balanced and force a contested jumper", points: 3, note: "Great discipline. Late-clock defense should focus on staying in front and contesting cleanly." },
+          { label: "Reach for a steal right away", points: 1, note: "That is risky and can easily give up a driving lane or foul." },
+          { label: "Double-team immediately from the strong side", points: 2, note: "That can work in some schemes, but it often gives up an easier pass." }
+        ],
+        best: "Stay balanced and force a contested jumper"
+      },
+      {
+        title: "Your team is down 2 with 40 seconds left",
+        text: "You need a good possession, not a rushed hero shot.",
+        choices: [
+          { label: "Run a set that creates paint touch and inside-out spacing", points: 3, note: "Best option. A composed possession gives you a strong chance to tie or take the lead." },
+          { label: "Launch a quick contested three", points: 1, note: "Too rushed. You still have time to create a higher-quality shot." },
+          { label: "Waste 20 seconds before starting the offense", points: 2, note: "That protects the clock, but it can make the final action too predictable." }
+        ],
+        best: "Run a set that creates paint touch and inside-out spacing"
+      }
+    ];
+
+    let roundIndex = 0;
+    let score = 0;
+    let bestMatches = 0;
+
+    const roundLabel = document.getElementById("roundLabel");
+    const scoreLabel = document.getElementById("scoreLabel");
+    const bestLabel = document.getElementById("bestLabel");
+    const scenarioTitle = document.getElementById("scenarioTitle");
+    const scenarioText = document.getElementById("scenarioText");
+    const choiceGrid = document.getElementById("choiceGrid");
+    const resultBox = document.getElementById("resultBox");
+
+    function renderRound() {
+      const round = rounds[roundIndex];
+      roundLabel.textContent = `${roundIndex + 1} / ${rounds.length}`;
+      scoreLabel.textContent = score;
+      bestLabel.textContent = bestMatches;
+      scenarioTitle.textContent = round.title;
+      scenarioText.textContent = round.text;
+      choiceGrid.innerHTML = "";
+
+      round.choices.forEach((choice) => {
+        const button = document.createElement("button");
+        button.textContent = choice.label;
+        button.addEventListener("click", () => handleChoice(choice, round.best));
+        choiceGrid.appendChild(button);
+      });
+    }
+
+    function handleChoice(choice, best) {
+      score += choice.points;
+      if (choice.label === best) {
+        bestMatches += 1;
+      }
+
+      scoreLabel.textContent = score;
+      bestLabel.textContent = bestMatches;
+      resultBox.textContent = `${choice.note} Current score: ${score}.`;
+
+      roundIndex += 1;
+      if (roundIndex < rounds.length) {
+        setTimeout(renderRound, 700);
+      } else {
+        finishGame();
+      }
+    }
+
+    function finishGame() {
+      scenarioTitle.textContent = "Challenge complete";
+      scenarioText.textContent = "You finished all five basketball situations.";
+      choiceGrid.innerHTML = "";
+
+      const restart = document.createElement("button");
+      restart.textContent = "Play Again";
+      restart.className = "accent";
+      restart.addEventListener("click", resetGame);
+      choiceGrid.appendChild(restart);
+
+      let summary = "Solid instincts on the court.";
+      if (score >= 13) {
+        summary = "Excellent job. You made smart, composed basketball decisions throughout the challenge.";
+      } else if (score <= 8) {
+        summary = "You finished the challenge, and there is still room to improve your game-management decisions.";
+      }
+
+      resultBox.textContent = `${summary} Final score: ${score}. Best matches: ${bestMatches} out of ${rounds.length}.`;
+    }
+
+    function resetGame() {
+      roundIndex = 0;
+      score = 0;
+      bestMatches = 0;
+      resultBox.textContent = "Choose the play you would make to start the challenge.";
+      renderRound();
+    }
+
+    renderRound();
+  </script>
+</body>
+</html>

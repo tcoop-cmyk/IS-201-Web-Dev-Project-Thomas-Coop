@@ -1,0 +1,151 @@
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  background: linear-gradient(180deg, #d7ebe6 0%, #f6f1dd 100%);
+  color: #173330;
+}
+
+a {
+  color: #7a3f10;
+}
+
+.page-shell {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+
+.hero-box {
+  background: linear-gradient(135deg, #123943 0%, #1d5056 100%);
+  color: #f8f2e7;
+  padding: 2rem;
+  border-radius: 24px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 16px 34px rgba(16, 43, 49, 0.18);
+}
+
+.hero-box h1 {
+  color: #fff6e7;
+  margin-bottom: 0.75rem;
+}
+
+.hero-box p {
+  color: rgba(255, 245, 229, 0.92);
+  max-width: 64ch;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #f0c87a;
+  font-weight: bold;
+}
+
+.top-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.top-links a {
+  background-color: #f0c87a;
+  color: #143b44;
+  text-decoration: none;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  font-weight: bold;
+}
+
+.content-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.info-panel {
+  flex: 1 1 320px;
+  background-color: rgba(255, 251, 241, 0.92);
+  border: 2px solid #c6d8cf;
+  border-radius: 22px;
+  padding: 1.5rem;
+  color: #173330;
+}
+
+.alt-panel {
+  background-color: #fff7ea;
+}
+
+.info-panel h2,
+.media-panel h2,
+.footer-box h2 {
+  color: #234f57;
+  margin-top: 0;
+}
+
+.info-panel p,
+.media-panel p,
+.info-panel li {
+  color: #355862;
+}
+
+.info-panel img {
+  width: 100%;
+  max-width: 420px;
+  display: block;
+  margin-top: 1rem;
+}
+
+.media-panel {
+  background-color: rgba(255, 255, 255, 0.88);
+  border-radius: 22px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: #173330;
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.footer-box {
+  background-color: #204c56;
+  color: #f6f3ea;
+  padding: 1.5rem;
+  border-radius: 22px;
+}
+
+.footer-box p {
+  color: rgba(246, 243, 234, 0.9);
+}
+
+ol li,
+ul li {
+  margin-bottom: 0.45rem;
+}
+
+@media (max-width: 700px) {
+  .page-shell {
+    width: min(100% - 1rem, 100%);
+  }
+
+  .hero-box,
+  .info-panel,
+  .media-panel,
+  .footer-box {
+    padding: 1.25rem;
+  }
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+  <title id="title">Basketball illustration</title>
+  <desc id="desc">A stylized outdoor basketball court with a player, hoop, and ball.</desc>
+  <rect width="800" height="520" fill="#dce8ef"/>
+  <rect y="290" width="800" height="230" fill="#cf9155"/>
+  <rect y="310" width="800" height="210" fill="#c57f42"/>
+  <path d="M0 176 C122 144, 218 200, 332 178 S565 130, 800 184 L800 0 L0 0 Z" fill="#b7d0dd"/>
+  <circle cx="662" cy="92" r="42" fill="#f3c764"/>
+  <rect x="565" y="132" width="14" height="210" fill="#5f788a"/>
+  <rect x="515" y="138" width="112" height="74" rx="6" fill="#eef4f7" stroke="#5f788a" stroke-width="8"/>
+  <rect x="544" y="207" width="54" height="8" fill="#d9762c"/>
+  <path d="M571 214 C560 238, 560 257, 571 278 C582 257, 582 238, 571 214 Z" fill="none" stroke="#eef4f7" stroke-width="5"/>
+  <circle cx="297" cy="187" r="28" fill="#14324a"/>
+  <rect x="274" y="214" width="46" height="98" rx="20" fill="#14324a"/>
+  <path d="M285 236 L231 311" stroke="#14324a" stroke-width="18" stroke-linecap="round"/>
+  <path d="M312 238 L372 205" stroke="#14324a" stroke-width="18" stroke-linecap="round"/>
+  <path d="M292 308 L266 404" stroke="#14324a" stroke-width="18" stroke-linecap="round"/>
+  <path d="M313 309 L349 400" stroke="#14324a" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="403" cy="187" r="34" fill="#d9762c"/>
+  <path d="M373 187 H433" stroke="#7d3a18" stroke-width="5"/>
+  <path d="M403 153 V221" stroke="#7d3a18" stroke-width="5"/>
+  <path d="M381 165 C395 178, 395 196, 381 211" fill="none" stroke="#7d3a18" stroke-width="5"/>
+  <path d="M425 165 C411 178, 411 196, 425 211" fill="none" stroke="#7d3a18" stroke-width="5"/>
+  <path d="M105 429 C192 393, 309 394, 393 429" fill="none" stroke="#f4d8bf" stroke-width="8" opacity="0.8"/>
+  <path d="M523 429 C604 399, 689 399, 771 429" fill="none" stroke="#f4d8bf" stroke-width="8" opacity="0.8"/>
+  <path d="M399 310 C472 310, 539 352, 570 429" fill="none" stroke="#f4d8bf" stroke-width="8"/>
+</svg>
